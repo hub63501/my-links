@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: posts
 title: About
 permalink: /about/
 description: Hey there and thank you for reading this about page. This is gonna be brief.

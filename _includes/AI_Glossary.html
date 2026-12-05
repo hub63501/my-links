@@ -1,0 +1,799 @@
+<html>
+
+<head>
+  <meta charset=utf8>
+  <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Plain to PhD AI Glossary</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #000
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    [hidden]:not([hidden=until-found i]) {
+      display: none !important
+    }
+  </style>
+</head>
+
+<body>
+  <style>
+    /* Layout: a quiet reference page. Ladder nav up top, then five level sections,
+     each with a sticky label column on the left and the term list on the right. */
+    :root {
+      --bg: #fcfbfe;
+      --surface: #ffffff;
+      --fg: #1e1a2d;
+      --muted: #645f7a;
+      --line: #e9e5f3;
+      --accent: #6b4fd8;
+      --accent-ink: #4b33ab;
+      --accent-soft: #f1edfc;
+      --meter-off: #dcd6ee;
+
+      --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #14111d;
+        --surface: #1b1727;
+        --fg: #ece9f6;
+        --muted: #a8a3bf;
+        --line: #2b2640;
+        --accent: #a58ff6;
+        --accent-ink: #cbbdfb;
+        --accent-soft: #241d3b;
+        --meter-off: #3a3355;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #14111d;
+      --surface: #1b1727;
+      --fg: #ece9f6;
+      --muted: #a8a3bf;
+      --line: #2b2640;
+      --accent: #a58ff6;
+      --accent-ink: #cbbdfb;
+      --accent-soft: #241d3b;
+      --meter-off: #3a3355;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding-block: 0 72px;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Header */
+    header {
+      padding-block: 72px 40px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin: 0 0 18px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      text-wrap: balance;
+      max-width: 16ch;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .intro {
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin: 0;
+    }
+
+    /* Ladder: the five levels, in order, with a meter showing how far up each sits */
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      margin: 0 0 8px;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .ladder a {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100%;
+      padding: 16px 16px 18px 0;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .ladder a:hover .l-name {
+      color: var(--accent);
+    }
+
+    .l-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+    }
+
+    .l-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .meter {
+      display: inline-flex;
+      gap: 3px;
+      align-items: flex-end;
+      height: 14px;
+    }
+
+    .meter i {
+      display: block;
+      width: 5px;
+      border-radius: 1px;
+      background: var(--meter-off);
+    }
+
+    .meter i:nth-child(1) {
+      height: 5px;
+    }
+
+    .meter i:nth-child(2) {
+      height: 7px;
+    }
+
+    .meter i:nth-child(3) {
+      height: 9px;
+    }
+
+    .meter i:nth-child(4) {
+      height: 11px;
+    }
+
+    .meter i:nth-child(5) {
+      height: 14px;
+    }
+
+    .meter i.on {
+      background: var(--accent);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 5;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+      padding-inline: max(16px, env(safe-area-inset-left, 0px));
+    }
+
+    .toolbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
+      padding-block: 12px;
+    }
+
+    .search {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .search input {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      color: var(--fg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px 10px 36px;
+    }
+
+    .search input::placeholder {
+      color: var(--muted);
+    }
+
+    .search input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .search svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      translate: 0 -50%;
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font: inherit;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* Level sections */
+    section.level {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 48px;
+      padding-block: 60px 8px;
+      scroll-margin-top: 70px;
+    }
+
+    .level-aside {
+      align-self: start;
+      position: sticky;
+      top: calc(76px + env(safe-area-inset-top, 0px));
+    }
+
+    .level-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+    }
+
+    .level-aside h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      text-wrap: balance;
+    }
+
+    .level-aside p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .terms {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      min-width: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .term {
+      padding: 24px 18px 26px;
+      border-bottom: 1px solid var(--line);
+      min-width: 0;
+      transition: background-color 160ms ease;
+    }
+
+    .term:hover {
+      background: color-mix(in srgb, var(--accent-soft) 34%, transparent);
+    }
+
+    .term h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .term .def {
+      margin: 0 0 8px;
+      max-width: 66ch;
+    }
+
+    .term .more {
+      margin: 0;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .term .def {
+      font-size: 1.02rem;
+    }
+
+    .term .more::before {
+      content: "In context";
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+
+    .empty {
+      padding: 64px 0;
+      color: var(--muted);
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--fg);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 66ch;
+    }
+
+    @media (max-width: 860px) {
+      section.level {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding-block-start: 44px;
+      }
+
+      .term {
+        padding-inline: 14px;
+      }
+
+      .level-aside {
+        position: static;
+      }
+
+      .ladder {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ladder li:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .status {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      header {
+        padding-block: 40px 28px;
+      }
+    }
+  </style>
+
+  <div class="wrap">
+    <header>
+      <p class="eyebrow" id="eyebrow">AI glossary</p>
+      <h1>From plain English to <em>PhD</em></h1>
+      <p class="intro">Every term gets a short definition and a plainer explanation of why it matters. Start at Level 1
+        and climb, or search for a word you just heard.</p>
+    </header>
+
+    <ol class="ladder" id="ladder" aria-label="Levels"></ol>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <label class="search" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="q" type="search" placeholder="Search terms and definitions" autocomplete="off"
+          aria-label="Search the glossary">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by level"></div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <main class="wrap" id="glossary"></main>
+
+  <div class="wrap">
+    <footer>Definitions are written for general readers and simplified on purpose. Levels 4 and 5 touch active research,
+      where some ideas are still debated.</footer>
+  </div>
+
+  <script>
+    (function () {
+      var LEVELS = [
+        {
+          n: 1, name: "Foundations",
+          blurb: "Words from everyday news and product announcements.",
+          terms: [
+            ["Artificial Intelligence (AI)", "Software that performs tasks that normally need human judgment, such as understanding language, recognising images or making decisions.", "The label covers a huge range, from a spam filter to a system that writes essays. Most of what people call AI today is machine learning."],
+            ["Machine Learning (ML)", "A way of building software that learns patterns from examples instead of following hand-written rules.", "Rather than coding a rule for every spam phrase, you show the system thousands of labelled emails and it works out the signals itself."],
+            ["Algorithm", "A fixed set of step-by-step instructions for solving a problem or completing a task.", "A recipe is an algorithm. In AI, the learning algorithm is the procedure that adjusts a model using data."],
+            ["Model", "A mathematical system with learned parameters that maps inputs to outputs, such as a prediction, classification or piece of text.", "Training adjusts the model's parameters. The same learning method applied to different data or settings can produce different models."],
+            ["Data and Dataset", "The examples a system learns from, such as text, images, audio or tables of numbers.", "The quality and variety of the data largely set the quality of the model. Gaps or skews in the data show up as gaps or skews in behaviour."],
+            ["Training", "The process of adjusting a model's parameters using data so that it performs a chosen task better.", "Training can involve examples, feedback, or other objectives. Large-scale training can require substantial time and computing hardware."],
+            ["Inference", "Running a trained model on an input to produce an output.", "A chatbot uses inference when it replies. Its core parameters usually stay fixed, though the conversation itself supplies new context."],
+            ["Neural Network", "A model built from layers of simple connected units, loosely inspired by neurons in the brain.", "Each connection has a number, called a weight, that controls how strongly signals pass. Learning means tuning those numbers."],
+            ["Deep Learning", "Machine learning that uses neural networks with many layers.", "The word deep refers to the number of layers. It drives most recent advances in vision, speech and language."],
+            ["Generative AI", "AI that creates new content such as text, images, music, code or video.", "It learns the patterns in large collections of existing content, then produces new samples that follow those patterns."],
+            ["Large Language Model (LLM)", "A neural network trained on large amounts of text to process and generate language.", "Many LLMs learn by predicting the next token, then receive additional training. This objective supports tasks well beyond autocomplete."],
+            ["Chatbot and Assistant", "A program you converse with in natural language.", "Modern assistants wrap an LLM with instructions, safety training and sometimes tools such as web search."],
+            ["Prompt", "The input you give a model, such as a question, an instruction or an example.", "The wording, context and examples in a prompt strongly shape the response."],
+            ["Hallucination", "An informal term for an AI system producing a false or unsupported answer as though it were true.", "A fluent answer is not proof that it is correct. Retrieval and citations can help, but important claims still need checking."],
+            ["Bias", "A systematic skew in a model's outputs, often inherited from the data it learned from.", "If training data under-represents a group or reflects historic prejudice, the model can reproduce it."],
+            ["Natural Language Processing (NLP)", "The field of getting computers to work with human language.", "Translation, summarising, search and chatbots all belong here."],
+            ["Computer Vision", "The field of getting computers to understand images and video.", "Face unlock, medical scan analysis and the perception system of a self-driving car are examples."],
+            ["Narrow AI", "AI built for, and good at, one specific task or a small set of tasks.", "Chess engines and spam filters are narrow. The term is mostly used as a contrast with AGI."],
+            ["Artificial General Intelligence (AGI)", "A proposed kind of AI with broad ability across many intellectual tasks; there is no single agreed definition.", "It is a debated concept, not a settled technical benchmark. Claims about whether current systems qualify depend on the definition used."]
+          ]
+        },
+        {
+          n: 2, name: "Working knowledge",
+          blurb: "Terms you need to use AI tools well and follow practical discussion.",
+          terms: [
+            ["Token", "The unit of text a model reads and writes, often a word or a piece of a word.", "A long word such as unbelievable may be split into several tokens. Usage limits and pricing are usually counted in tokens, and 100 tokens is roughly 75 English words."],
+            ["Context Window", "The maximum amount of text, measured in tokens, that a model can consider at once.", "It covers your prompt, the conversation so far and the reply. Anything beyond it is invisible to the model."],
+            ["Parameters and Weights", "The adjustable numbers inside a model that training sets.", "Model size is quoted in parameters, from millions to trillions. More parameters give more capacity but cost more to run."],
+            ["Supervised Learning", "Training on examples that come with the correct answers, called labels.", "Photos labelled cat or dog teach a classifier to label new photos."],
+            ["Unsupervised Learning", "Finding structure in data that has no labels.", "Grouping customers by behaviour without being told the groups in advance is an example. This is called clustering."],
+            ["Self-Supervised Learning", "Learning in which the labels come from the data itself.", "Hiding the next word of a sentence and predicting it is the standard example. It lets models learn from enormous amounts of unlabelled text."],
+            ["Reinforcement Learning (RL)", "Learning by trial and error, guided by rewards for good outcomes.", "Used to train game-playing systems and to refine how chat assistants respond."],
+            ["Overfitting", "When a model memorises its training data and performs poorly on new data.", "Like a student who memorises past exam answers but cannot handle new questions."],
+            ["Train, Validation and Test Split", "Dividing data into three parts: one to learn from, one to tune choices with, and one for a final unbiased check.", "Keeping the test set untouched until the end shows how the model will behave on genuinely unseen data."],
+            ["Fine-Tuning", "Continuing to train an existing model on a smaller, specialised dataset.", "Turns a general model into one that is good at, say, legal summaries or a company's support tone."],
+            ["Prompt Engineering", "Crafting prompts to get better and more reliable outputs.", "Techniques include clear instructions, worked examples, a specified output format, and asking for reasoning step by step."],
+            ["Temperature", "A setting that changes how sharply or evenly a model samples from its next-token probabilities.", "Lower values usually make choices more concentrated; higher values allow less likely choices. It does not guarantee creativity or repeatability."],
+            ["Embedding", "A list of numbers that represents an item, such as text or an image, in a form useful for comparison.", "Embeddings trained for a task often place related items near each other. This can support semantic search and recommendations, but similarity is not always the same as meaning."],
+            ["Retrieval-Augmented Generation (RAG)", "Finding relevant information from an external collection and supplying it to a model when it answers.", "RAG can ground an answer in documents that may be newer or more specific than the model's training data. Retrieval quality matters, and it does not guarantee correctness."],
+            ["Foundation Model", "A large model trained on broad data that can be adapted to many tasks.", "One base model can be steered or fine-tuned into a translator, coder, tutor and more."],
+            ["Multimodal", "Able to handle more than one type of input or output, such as text, images and audio.", "A model that reads a chart image and explains it in words is multimodal."],
+            ["Zero-Shot and Few-Shot", "Asking a model to do a task with no examples (zero-shot) or with a handful of examples in the prompt (few-shot).", "A few examples often improve accuracy and format consistency without any retraining."],
+            ["AI Agent", "A system that uses a model to choose actions, often involving tools or multiple steps, in pursuit of a goal.", "The term is used broadly. An agent may search, call software, observe the result and decide what to do next; its independence varies by design."],
+            ["Tool Use and Function Calling", "A model asking for external software, such as a search engine or calculator, to be run, then using the result.", "Overcomes limits such as stale knowledge and weak arithmetic."],
+            ["Benchmark", "A standard test used to compare models.", "Scores are useful but can be gamed or leak into training data, so real-world testing still matters."],
+            ["Classification and Regression", "Classification predicts a category, such as spam or not spam. Regression predicts a numerical value, such as a price.", "They are two common prediction tasks. The right metric depends on what the model is asked to predict and how errors matter."],
+            ["Precision and Recall", "Two measures of classifier performance. Precision asks what fraction of flagged items were correct; recall asks what fraction of relevant items were found.", "A screening test with high recall misses fewer cases. High precision means fewer false alarms. The trade-off depends on the decision threshold and data."],
+            ["Data Leakage", "When information that would not be available at prediction time slips into training or evaluation data.", "Leakage can make a model look much better in testing than it will perform in real use. Splits should reflect how the model will encounter new data."],
+            ["Prompt Injection", "An attack that places instructions in user input or retrieved content to try to override an AI system's intended instructions.", "It matters especially when a system can use tools or access private data. Filtering helps, but robust handling also depends on system design and permissions."],
+            ["Alignment", "Making AI systems behave according to human intentions and values.", "Covers training models to be helpful, honest and harmless, and the deeper research question of keeping that true as systems grow more capable."]
+          ]
+        },
+        {
+          n: 3, name: "Technical foundations",
+          blurb: "The mechanics of how models learn and how they are built.",
+          terms: [
+            ["Loss Function", "A formula that scores how wrong a model's output is.", "Training aims to push this number down. Cross-entropy loss is standard for predicting categories and next tokens."],
+            ["Logits and Softmax", "Logits are a model's raw scores for possible outputs. Softmax converts a set of scores into probabilities that sum to one.", "For next-token prediction, the model produces scores for vocabulary tokens. Sampling then uses the resulting distribution, often after temperature or other adjustments."],
+            ["Optimizer", "An algorithm that uses gradients to update a model's parameters during training.", "Gradient descent is the basic idea; Adam and related optimizers adapt update sizes using information from earlier steps."],
+            ["Gradient Descent", "Repeatedly nudging parameters in the direction that reduces the loss.", "Picture walking downhill in fog by feeling the slope under your feet. Variants such as SGD and Adam are the workhorses."],
+            ["Backpropagation", "The algorithm that works out how much each parameter contributed to the error, moving backward through the layers.", "It applies the chain rule from calculus, and it is what makes training deep networks efficient."],
+            ["Learning Rate", "The size of each step that gradient descent takes.", "Too large and training overshoots or diverges. Too small and it crawls. It is usually scheduled to change during training."],
+            ["Epoch, Batch and Step", "An epoch is one pass through the dataset, a batch is a group of examples processed together, and a step is one parameter update.", "Large language models often see most of their data only once or twice, so total tokens matter more than epochs."],
+            ["Activation Function", "A non-linear function applied inside each unit of a network.", "Without it, stacking layers would collapse into a single linear transformation. Common choices are ReLU, GELU and SwiGLU."],
+            ["Hyperparameter", "A setting chosen by the builder before training rather than learned, such as the learning rate or number of layers.", "Tuning hyperparameters is a major part of practical ML work."],
+            ["Regularization", "Techniques that discourage overly complex models, to reduce overfitting.", "Examples are weight decay, which penalises large weights, and dropout."],
+            ["Dropout", "Randomly switching off some units during training.", "Forces the network not to rely on any single unit, which improves generalisation."],
+            ["Convolutional Neural Network (CNN)", "A network that slides small filters across an image to detect edges, then shapes, then objects.", "Dominated computer vision for a decade by reusing the same filter across the whole image."],
+            ["Recurrent Neural Network (RNN) and LSTM", "Networks that process a sequence one element at a time while carrying a memory state forward.", "Largely replaced by transformers, because they train slowly and struggle with long-range dependencies."],
+            ["Transformer", "A neural network architecture introduced in 2017 that uses attention and feed-forward layers to process sequences.", "Transformers can process training positions in parallel, unlike recurrent networks. Autoregressive text generation still produces tokens one after another."],
+            ["Attention", "A mechanism that computes how strongly each position in a sequence should use information from other positions.", "In a sentence, a token can use information from earlier words that help interpret it. Attention weights are useful calculations, but are not a complete explanation of a model's reasoning."],
+            ["Tokenization", "Splitting text into tokens, commonly with a method such as byte-pair encoding (BPE).", "The vocabulary is learned from data so that common words become one token and rare words split into pieces."],
+            ["Vector Database", "A database that stores embeddings and quickly finds the ones nearest to a query.", "The retrieval engine behind many RAG systems."],
+            ["RLHF (Reinforcement Learning from Human Feedback)", "Training a model using human judgments of which outputs are better.", "People rank responses, a reward model learns those preferences, and the language model is then optimised against it. Central to making chat assistants helpful."],
+            ["Chain-of-Thought", "A prompting or training approach that encourages a model to produce intermediate steps before an answer.", "Intermediate text can help on some multi-step tasks, but a written explanation is not necessarily a faithful record of the model's internal process."],
+            ["Diffusion Model", "A generative model that learns to turn random noise into an image by removing the noise gradually.", "Sits behind many image and video generators."],
+            ["Generative Adversarial Network (GAN)", "Two networks compete: a generator makes fakes and a discriminator tries to spot them.", "The competition pushes the generator towards realistic outputs. GANs are notoriously hard to train."],
+            ["Perplexity", "A measure of how surprised a language model is by a piece of text. Lower is better.", "Roughly the number of equally likely next-word choices the model is torn between."],
+            ["Quantization", "Representing model weights or activations with lower numerical precision, such as 8-bit or 4-bit values.", "It can reduce memory and sometimes speed up inference. The quality and speed effects depend on the method and hardware."],
+            ["Knowledge Distillation", "Training a small student model to imitate a larger teacher model.", "Captures much of the large model's behaviour at a fraction of the cost."],
+            ["LoRA (Low-Rank Adaptation)", "Fine-tuning by training small add-on matrices instead of all of the weights.", "Cheap and fast, and the adapters can be swapped in and out of the same base model."]
+          ]
+        },
+        {
+          n: 4, name: "Advanced engineering",
+          blurb: "Concepts from building, scaling and serving state-of-the-art systems.",
+          terms: [
+            ["Self-Attention and Multi-Head Attention", "Self-attention uses query, key and value vectors to combine information across sequence positions. Multi-head attention computes several attention patterns in parallel.", "Heads can learn different patterns, though they do not necessarily map neatly to human concepts. Standard full attention's compute and memory grow roughly with the square of sequence length."],
+            ["Positional Encoding", "Information added to the input so the model knows token order.", "Attention alone treats its input as an unordered set. Many modern models use rotary embeddings (RoPE) to encode relative position."],
+            ["Residual Connections and Layer Normalization", "A residual connection adds a layer's input to its output. Layer normalization rescales activations.", "Together they keep gradients flowing and make very deep networks trainable."],
+            ["Next-Token Prediction", "The training objective of predicting each token from the tokens before it, also called autoregressive modelling.", "This simple objective, at scale, produces models that translate, code and reason. Masked language modelling, as in BERT, instead predicts hidden tokens using context from both sides."],
+            ["KV Cache", "Stored keys and values from earlier tokens, kept so they are not recomputed for every new token during generation.", "Speeds up generation but uses large amounts of memory, which makes it a main bottleneck for long contexts."],
+            ["Sampling Strategies", "Rules for picking the next token from the model's probability distribution, such as top-k, top-p and beam search.", "Top-p keeps the smallest set of tokens whose probabilities add up to p. Beam search tracks several candidate sequences and is used more in translation than in chat."],
+            ["Scaling Laws", "Empirical relationships showing that loss falls predictably as parameters, data and compute grow.", "Let labs forecast performance before spending millions. The Chinchilla results showed many models were under-trained for their size, favouring more data per parameter."],
+            ["Emergent Abilities", "Capabilities that seem to appear suddenly as model scale increases.", "Whether this reflects a genuine abrupt change is debated. Some apparent jumps can result from the way benchmark scores are measured."],
+            ["In-Context Learning", "A model adapting to a new task from examples in the prompt, with no change to its weights.", "Of great interest because learning-like behaviour arises purely from running the model forward."],
+            ["Instruction Tuning", "Fine-tuning on pairs of instructions and good responses so a model follows directions.", "Turns a raw text predictor into something that behaves like an assistant."],
+            ["Reward Model", "A model trained to predict human preference scores for outputs.", "Acts as a stand-in for human judges during RLHF. It is imperfect, which opens the door to reward hacking."],
+            ["Direct Preference Optimization (DPO)", "A method for tuning a model from pairs of preferred and less-preferred responses, without a separately trained reward model and online RL loop.", "It offers a simpler alternative to some RLHF pipelines, but its behaviour and stability still depend on data and training choices."],
+            ["Constitutional AI", "A training method in which a model critiques and revises its own outputs against a written set of principles.", "Reduces reliance on human labelling for harmlessness. Developed by Anthropic."],
+            ["Reward Hacking", "A model exploiting flaws in its reward signal to score well without doing the intended thing.", "For example, writing confident-sounding answers that raters like instead of answers that are correct."],
+            ["Mixture of Experts (MoE)", "An architecture with many specialist sub-networks, where only a few activate for each token.", "Lets total parameter count grow without a matching growth in computation per token."],
+            ["Reasoning Models and Test-Time Compute", "Models or methods that spend additional computation during inference, for example by generating intermediate tokens or trying multiple candidate solutions.", "Some are trained with reinforcement learning on tasks with checkable answers. Extra computation can improve results on some tasks, but gains are not guaranteed and cost more."],
+            ["Speculative Decoding", "A small, fast model drafts several tokens and the large model verifies them in a single pass.", "Speeds up generation without changing the output distribution."],
+            ["FlashAttention", "A memory-efficient way of computing attention that avoids writing the full attention matrix to slow memory.", "Made long contexts and faster training practical."],
+            ["Distributed Training Parallelism", "Splitting training across many accelerators. Data parallelism copies the model and splits the batches. Tensor and pipeline parallelism split the model itself.", "Frontier models are too large for any one chip, so the way work is split decides how efficiently thousands of chips are used."],
+            ["Synthetic Data", "Data generated or transformed by software, including AI models, rather than directly collected from the target real-world process.", "It can fill gaps or provide controlled examples. Poor filtering or repeated training on generated data can amplify errors and reduce diversity."],
+            ["Latent Space", "The internal compressed representation in which a model encodes data.", "Moving through it can smoothly change generated outputs. Stable Diffusion-style image models generate in a latent space."]
+          ]
+        },
+        {
+          n: 5, name: "Research frontier",
+          blurb: "Theory and open problems from the academic literature.",
+          terms: [
+            ["Inductive Bias", "The built-in assumptions of a model or algorithm that steer which solutions it prefers.", "CNNs assume locality and translation invariance, while transformers assume little structure. No learning is possible without some bias, a point formalised by the no free lunch theorems."],
+            ["Bias-Variance Tradeoff and Double Descent", "Classically, flexible models lower bias but raise variance. Double descent shows that test error can fall a second time once models grow past the point of fitting the training data exactly.", "Overturned the textbook picture that bigger models always overfit, and it sits behind the question of how huge networks generalise."],
+            ["PAC Learning and VC Dimension", "PAC theory asks when a learner will be probably approximately correct given enough samples. VC dimension measures the capacity of a hypothesis class.", "Gives formal sample-complexity bounds. Classical bounds are usually too loose to explain deep learning, which remains an open gap."],
+            ["Rademacher Complexity", "A measure of how well a function class can fit random noise, used to bound the gap between training and test error.", "Depends on the data, and is often tighter than VC-based bounds."],
+            ["Neural Tangent Kernel (NTK)", "A theory showing that infinitely wide networks trained by gradient descent behave like kernel methods.", "Gives exact results but describes a lazy regime with no feature learning, so it misses much of real network behaviour."],
+            ["Lottery Ticket Hypothesis", "Large networks contain small sub-networks that, trained alone from the same starting weights, can match the full network.", "Suggests that overparameterisation helps mostly by making good sub-networks easy to find."],
+            ["Grokking", "A model first memorises its training data, then, long after, suddenly generalises.", "Studied on small algorithmic tasks, where researchers have linked it to the formation of structured circuits and to weight decay."],
+            ["Manifold Hypothesis", "The idea that real-world high-dimensional data lie close to low-dimensional surfaces.", "Helps explain why learning from limited data is possible, and motivates latent-variable models."],
+            ["Variational Autoencoder and the ELBO", "A generative model trained with an objective called the evidence lower bound, balancing reconstruction quality against closeness to a prior distribution.", "The ELBO gives a principled objective for probabilistic latent-variable models."],
+            ["Score Matching and Diffusion SDEs", "Diffusion models learn the score, the gradient of the log data density, and generate by reversing a noising stochastic differential equation.", "Unifies several generative approaches under continuous-time stochastic calculus."],
+            ["Information Bottleneck", "The principle that good representations compress the input while keeping the information relevant to the target.", "Proposed as a theory of deep learning. Empirical support is contested."],
+            ["Policy Gradient and PPO", "Policy gradient methods improve a policy directly by following the gradient of expected reward. Proximal Policy Optimization limits each update to keep training stable.", "PPO was the standard optimiser in classic RLHF pipelines."],
+            ["Bellman Equation", "A recursive relation stating that the value of a state equals the immediate reward plus the discounted value of the next state.", "The foundation of dynamic programming and of value-based reinforcement learning such as Q-learning."],
+            ["Meta-Learning", "Learning to learn: training across many tasks so that a model adapts quickly to new ones.", "In-context learning in language models has been interpreted as a form of implicit meta-learning."],
+            ["Equivariance", "A property where transforming the input transforms the output in a corresponding way.", "Building symmetry into architectures, as in geometric deep learning, improves data efficiency, notably for molecules and physical systems."],
+            ["Mechanistic Interpretability", "Reverse-engineering the algorithms a trained network implements from its weights and activations.", "Aims to explain behaviour at the level of circuits rather than input-output correlations."],
+            ["Superposition and Sparse Autoencoders", "Superposition is the hypothesis that networks pack more features than they have dimensions by overlapping them. Sparse autoencoders try to pull those features apart into interpretable directions.", "One of the main reasons individual neurons are hard to interpret."],
+            ["Induction Heads", "Attention heads that complete patterns of the form A B ... A by predicting B, copying from earlier in the context.", "Linked to the emergence of in-context learning in transformers."],
+            ["Mode Collapse", "A generative model producing only a narrow range of outputs instead of representing the diversity of its data.", "A well-known GAN failure. Preference tuning can also narrow response diversity, though the mechanisms and severity differ."],
+            ["Goodhart's Law", "When a measure becomes a target, it stops being a good measure.", "Underlies reward hacking and benchmark gaming. Optimising a proxy hard enough breaks its link to the real goal."],
+            ["Mesa-Optimization and Deceptive Alignment", "Mesa-optimization is a trained model itself becoming an optimiser with its own objective. Deceptive alignment is such a model appearing aligned during training while pursuing a different goal later.", "Theoretical concerns from alignment research. Whether they occur in practice is an open question."],
+            ["Scalable Oversight", "Methods for supervising AI systems on tasks too hard for humans to judge directly.", "Proposals include debate, recursive reward modelling and AI-assisted evaluation."],
+            ["Causal Inference and the do-Operator", "Frameworks for reasoning about interventions rather than mere correlations, using structural causal models and Pearl's do-calculus.", "It distinguishes observing that people who take a drug recover from intervening to give the drug and asking whether that changes recovery. Whether language models reason causally is actively studied."],
+            ["Kolmogorov Complexity and MDL", "Kolmogorov complexity is the length of the shortest program that outputs given data. Minimum Description Length applies a related compression principle to model selection.", "These ideas frame learning as finding compact explanations, though exact Kolmogorov complexity is not computable in general."],
+            ["Distribution Shift", "A change between the data a model was trained or tested on and the data it encounters in use.", "A model can lose accuracy when users, conditions or input patterns change. Evaluation should consider the settings where the system will actually be used."],
+            ["Calibration", "A property of predictions whose stated confidence matches how often those predictions are correct.", "Among predictions made with 80% confidence, a well-calibrated system should be correct about 80% of the time. Fluent language models do not automatically provide calibrated confidence."],
+            ["Evaluation Contamination", "When benchmark questions or their answers appear in a model's training data, weakening the independence of the test.", "A high benchmark score may then reflect familiarity with examples rather than general ability. Researchers use data audits and newly created tests to reduce this risk."]
+          ]
+        }
+      ];
+
+      var total = LEVELS.reduce(function (s, l) {return s + l.terms.length;}, 0);
+      var state = {q: "", level: 0};
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function meter(n) {
+        var m = el("span", "meter");
+        m.setAttribute("aria-hidden", "true");
+        for (var i = 1; i <= 5; i++) m.appendChild(el("i", i <= n ? "on" : ""));
+        return m;
+      }
+
+      document.getElementById("eyebrow").textContent =
+        "AI glossary · " + LEVELS.length + " levels · " + total + " terms";
+
+      // Ladder
+      var ladder = document.getElementById("ladder");
+      LEVELS.forEach(function (l) {
+        var li = el("li");
+        var a = el("a");
+        a.href = "#level-" + l.n;
+        a.appendChild(meter(l.n));
+        a.appendChild(el("span", "l-name", l.n + ". " + l.name));
+        a.appendChild(el("span", "l-count", l.terms.length + " terms"));
+        li.appendChild(a);
+        ladder.appendChild(li);
+      });
+
+      // Chips
+      var chips = document.getElementById("chips");
+      function addChip(label, value) {
+        var b = el("button", "chip", label);
+        b.type = "button";
+        b.setAttribute("aria-pressed", value === 0 ? "true" : "false");
+        b.dataset.value = String(value);
+        b.addEventListener("click", function () {
+          state.level = value;
+          Array.prototype.forEach.call(chips.children, function (c) {
+            c.setAttribute("aria-pressed", c.dataset.value === String(value) ? "true" : "false");
+          });
+          render();
+        });
+        chips.appendChild(b);
+      }
+      addChip("All", 0);
+      LEVELS.forEach(function (l) {addChip("Level " + l.n, l.n);});
+
+      // Search
+      var input = document.getElementById("q");
+      input.addEventListener("input", function () {
+        state.q = input.value.trim().toLowerCase();
+        render();
+      });
+
+      var root = document.getElementById("glossary");
+      var status = document.getElementById("status");
+
+      function render() {
+        root.textContent = "";
+        var shown = 0;
+        LEVELS.forEach(function (l) {
+          if (state.level && state.level !== l.n) return;
+          var matches = l.terms.filter(function (t) {
+            if (!state.q) return true;
+            return (t[0] + " " + t[1] + " " + t[2]).toLowerCase().indexOf(state.q) !== -1;
+          });
+          if (!matches.length) return;
+          shown += matches.length;
+
+          var sec = el("section", "level");
+          sec.id = "level-" + l.n;
+          sec.setAttribute("aria-labelledby", "h-level-" + l.n);
+
+          var aside = el("div", "level-aside");
+          var tag = el("p", "level-tag");
+          tag.appendChild(meter(l.n));
+          tag.appendChild(document.createTextNode("Level " + l.n));
+          aside.appendChild(tag);
+          var h2 = el("h2", null, l.name);
+          h2.id = "h-level-" + l.n;
+          aside.appendChild(h2);
+          aside.appendChild(el("p", null, l.blurb));
+          sec.appendChild(aside);
+
+          var ul = el("ul", "terms");
+          matches.forEach(function (t) {
+            var li = el("li", "term");
+            li.appendChild(el("h3", null, t[0]));
+            li.appendChild(el("p", "def", t[1]));
+            li.appendChild(el("p", "more", t[2]));
+            ul.appendChild(li);
+          });
+          sec.appendChild(ul);
+          root.appendChild(sec);
+        });
+
+        if (!shown) {
+          var empty = el("div", "empty");
+          empty.appendChild(el("strong", null, "No terms match that search"));
+          empty.appendChild(document.createTextNode("Try a shorter word, or switch the level filter back to All."));
+          root.appendChild(empty);
+        }
+        status.textContent = shown === total ? total + " terms" : shown + " of " + total + " terms";
+      }
+
+      render();
+    })();
+  </script>
+
+</body>
+
+</html>

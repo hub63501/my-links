@@ -1,6 +1,6 @@
 ---
 title: Rethinking Five-link
-layout: post
+layout: posts
 img: /images/drawing_01.svg
 author: Five-Link Author
 date: 2025-09-16 11:55:58 +0100

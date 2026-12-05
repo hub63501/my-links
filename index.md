@@ -1,8 +1,8 @@
 ---
-layout: splash-page
+layout: default
 title: "Five-Link"
 ---
-
+# Five-Link
 Hey there, welcome.
 
 
