@@ -3,22 +3,13 @@
     <h3 class="">Posts</h3>
     <p>>>></p>
 </div>
-<div class="flex-layout">
-
+<ul class="feed">
     {% for post in site.posts %}
-    <div class="card">
-        <div class="card-image">
-            <img src="{{post.img}}" class="db" alt="Photo">
-        </div>
-        <div class="card-content">
-            <a href="{{ post.url | prepend: site.baseurl }}"><h1 class="card-title">{{post.title}}</h1></a>
-            <p class="card-description">
-                {{post.description}}
-            </p>
-            <p class="">By {{post.author}}</p>
-            <a class="" href="{{ post.url | prepend: site.baseurl }}">Read</a>
-        </div>
-    </div>
+    <li>
+        <a href="{{ post.url | prepend: site.baseurl }}">
+            <time class="mono">{{post.date}}</time>
+            <span class="desc">{{post.title}}</span>
+        </a>
+    </li>
     {% endfor %}
-
-</div>
+</ul>
